@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تخصص | سایت شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1a;
+    --accent: #c8a96e;
+    --accent2: #5ec8a9;
+    --accent3: #c85ea9;
+    --text: #e8e4dc;
+    --muted: #6b6878;
+    --border: rgba(94,200,169,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 0% 50%, rgba(94,200,169,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 100% 20%, rgba(200,169,110,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo { font-size: 1.1rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.05em; transition: color 0.3s; position: relative; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent2); }
+  .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; right: 0; left: 0; height: 1px; background: var(--accent2); }
+
+  /* Page header */
+  .page-header {
+    padding: 160px 80px 80px;
+    position: relative;
+  }
+
+  .page-header::before {
+    content: 'SKILLS';
+    position: absolute;
+    top: 100px;
+    left: -10px;
+    font-size: 16vw;
+    font-weight: 900;
+    color: rgba(94,200,169,0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .page-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent2);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.1s both;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 600px;
+    animation: fadeUp 0.6s 0.2s both;
+  }
+
+  h1 em { color: var(--accent2); font-style: normal; }
+
+  .header-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 20px;
+    max-width: 480px;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.3s both;
+  }
+
+  /* Main content */
+  .content {
+    padding: 0 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-divider {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    padding: 0 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  /* Skill bars section */
+  .skills-section {
+    margin-bottom: 80px;
+  }
+
+  .skills-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  .skill-item {
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s both;
+  }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .skill-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .skill-pct {
+    font-size: 0.75rem;
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .skill-fill::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .skill-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* Expertise cards */
+  .expertise-section {
+    margin-bottom: 80px;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .expertise-card {
+    background: var(--surface);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    animation: fadeUp 0.6s both;
+  }
+
+  .expertise-card:hover { background: #13131f; }
+
+  .expertise-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+  }
+
+  .expertise-card:hover .expertise-icon { transform: scale(1.15) rotate(-5deg); }
+
+  .expertise-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .expertise-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+
+  .expertise-card:hover .tag {
+    border-color: rgba(94,200,169,0.3);
+    color: var(--accent2);
+  }
+
+  /* Interests */
+  .interests-section {
+    margin-bottom: 80px;
+  }
+
+  .interests-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .interest-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: default;
+    transition: all 0.3s;
+    animation: fadeUp 0.6s both;
+  }
+
+  .interest-pill:hover {
+    border-color: rgba(94,200,169,0.4);
+    background: rgba(94,200,169,0.05);
+    transform: translateY(-2px);
+  }
+
+  .interest-icon { font-size: 1.2rem; }
+  .interest-name { font-size: 0.85rem; font-weight: 400; }
+
+  /* Values */
+  .values-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .values-section::before {
+    content: '✦';
+    position: absolute;
+    top: -40px;
+    left: 40px;
+    font-size: 15rem;
+    color: rgba(94,200,169,0.03);
+    pointer-events: none;
+  }
+
+  .values-section h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .value-item {
+    text-align: center;
+  }
+
+  .value-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent2);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .value-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .value-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Contact CTA */
+  .cta-section {
+    margin-top: 80px;
+    padding: 80px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(94,200,169,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--accent2);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary:hover {
+    background: #6ddcbc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(94,200,169,0.2);
+  }
+
+  footer {
+    padding: 40px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 16px; }
+    .page-header { padding: 120px 24px 60px; }
+    .content { padding: 0 24px 60px; }
+    .skills-two-col { grid-template-columns: 1fr; gap: 0; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .values-section { padding: 40px 24px; }
+    .cta-section { padding: 60px 24px; }
+    .cta-section h2 { font-size: 1.8rem; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">◈ من</a>
+  <ul class="nav-links">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="goals.html">اهداف</a></li>
+    <li><a href="dreams.html">آرزوها</a></li>
+    <li><a href="gallery.html">گالری</a></li>
+    <li><a href="skills.html" class="active">تخصص</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="page-tag">آنچه بلدم</span>
+  <h1>تخصص و<br><em>علاقه‌مندی</em>هایم</h1>
+  <p class="header-sub">مجموعه‌ای از مهارت‌ها که طی سال‌ها توسعه داده‌ام — هر کدام داستانی از تلاش و یادگیری دارند.</p>
+</div>
+
+<div class="content">
+
+  <!-- Skill bars -->
+  <div class="skills-section">
+    <div class="section-divider">مهارت‌های فنی</div>
+    <div class="skills-two-col">
+      <div>
+        <div class="skill-item" style="animation-delay:0.1s">
+          <div class="skill-header">
+            <span class="skill-name">برنامه‌نویسی</span>
+            <span class="skill-pct">۹۲٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+          <div class="skill-sub">Python, JavaScript, TypeScript</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.15s">
+          <div class="skill-header">
+            <span class="skill-name">طراحی UI/UX</span>
+            <span class="skill-pct">۸۵٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          <div class="skill-sub">Figma, Adobe XD, Framer</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.2s">
+          <div class="skill-header">
+            <span class="skill-name">توسعه وب</span>
+            <span class="skill-pct">۸۸٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+          <div class="skill-sub">React, Next.js, Node.js</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.25s">
+          <div class="skill-header">
+            <span class="skill-name">هوش مصنوعی / ML</span>
+            <span class="skill-pct">۷۵٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          <div class="skill-sub">TensorFlow, PyTorch, LLM</div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-item" style="animation-delay:0.1s">
+          <div class="skill-header">
+            <span class="skill-name">مدیریت پروژه</span>
+            <span class="skill-pct">۸۰٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          <div class="skill-sub">Agile, Scrum, Product Thinking</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.15s">
+          <div class="skill-header">
+            <span class="skill-name">ارتباطات و ارائه</span>
+            <span class="skill-pct">۹۰٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          <div class="skill-sub">Public Speaking, Technical Writing</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.2s">
+          <div class="skill-header">
+            <span class="skill-name">داده و آنالیز</span>
+            <span class="skill-pct">۷۸٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+          <div class="skill-sub">SQL, Tableau, Power BI</div>
+        </div>
+        <div class="skill-item" style="animation-delay:0.25s">
+          <div class="skill-header">
+            <span class="skill-name">استراتژی و مشاوره</span>
+            <span class="skill-pct">۷۲٪</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+          <div class="skill-sub">Business Strategy, Consulting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expertise cards -->
+  <div class="expertise-section">
+    <div class="section-divider">حوزه‌های تخصصی</div>
+    <div class="expertise-grid">
+      <div class="expertise-card" style="animation-delay:0.1s">
+        <span class="expertise-icon">⚡</span>
+        <h3>توسعه محصول دیجیتال</h3>
+        <p>از ایده تا اجرا — می‌توانم یک محصول دیجیتال را از صفر طراحی، توسعه و به بازار عرضه کنم.</p>
+        <div class="expertise-tags">
+          <span class="tag">Product Management</span>
+          <span class="tag">MVP</span>
+          <span class="tag">User Research</span>
+        </div>
+      </div>
+      <div class="expertise-card" style="animation-delay:0.2s">
+        <span class="expertise-icon">🎯</span>
+        <h3>استراتژی فناوری</h3>
+        <p>کمک به سازمان‌ها برای تصمیم‌گیری‌های فناورانه هوشمندانه که به اهداف کسب‌وکار منجر شوند.</p>
+        <div class="expertise-tags">
+          <span class="tag">Tech Strategy</span>
+          <span class="tag">Digital Transformation</span>
+          <span class="tag">CTO Advisory</span>
+        </div>
+      </div>
+      <div class="expertise-card" style="animation-delay:0.3s">
+        <span class="expertise-icon">🧠</span>
+        <h3>هوش مصنوعی کاربردی</h3>
+        <p>پیاده‌سازی راه‌حل‌های هوش مصنوعی در بیزینس‌های واقعی — نه آزمایشگاه، بلکه تولید.</p>
+        <div class="expertise-tags">
+          <span class="tag">LLM</span>
+          <span class="tag">AI Automation</span>
+          <span class="tag">ML Ops</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interests -->
+  <div class="interests-section">
+    <div class="section-divider">علاقه‌مندی‌ها</div>
+    <div class="interests-list">
+      <div class="interest-pill" style="animation-delay:0.05s"><span class="interest-icon">📸</span><span class="interest-name">عکاسی</span></div>
+      <div class="interest-pill" style="animation-delay:0.1s"><span class="interest-icon">📚</span><span class="interest-name">کتاب‌خوانی</span></div>
+      <div class="interest-pill" style="animation-delay:0.15s"><span class="interest-icon">✈️</span><span class="interest-name">سفر</span></div>
+      <div class="interest-pill" style="animation-delay:0.2s"><span class="interest-icon">🎵</span><span class="interest-name">موسیقی</span></div>
+      <div class="interest-pill" style="animation-delay:0.25s"><span class="interest-icon">🍳</span><span class="interest-name">آشپزی</span></div>
+      <div class="interest-pill" style="animation-delay:0.3s"><span class="interest-icon">🧘</span><span class="interest-name">مدیتیشن</span></div>
+      <div class="interest-pill" style="animation-delay:0.35s"><span class="interest-icon">🎮</span><span class="interest-name">بازی‌های استراتژیک</span></div>
+      <div class="interest-pill" style="animation-delay:0.4s"><span class="interest-icon">🌿</span><span class="interest-name">طبیعت‌گردی</span></div>
+      <div class="interest-pill" style="animation-delay:0.45s"><span class="interest-icon">💡</span><span class="interest-name">ایده‌پردازی</span></div>
+      <div class="interest-pill" style="animation-delay:0.5s"><span class="interest-icon">🎨</span><span class="interest-name">طراحی گرافیک</span></div>
+      <div class="interest-pill" style="animation-delay:0.55s"><span class="interest-icon">🏃</span><span class="interest-name">دویدن</span></div>
+      <div class="interest-pill" style="animation-delay:0.6s"><span class="interest-icon">🔭</span><span class="interest-name">ستاره‌شناسی</span></div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="values-section">
+    <h2>ارزش‌هایی که کارم را هدایت می‌کنند</h2>
+    <div class="values-grid">
+      <div class="value-item">
+        <span class="value-num">۰۱</span>
+        <div class="value-label">کنجکاوی</div>
+        <div class="value-desc">همیشه در حال یادگیری — هیچ‌وقت احساس نمی‌کنم همه چیز را می‌دانم</div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">۰۲</span>
+        <div class="value-label">صداقت</div>
+        <div class="value-desc">حتی وقتی سخت است — صادق بودن پایه همه روابط خوب است</div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">۰۳</span>
+        <div class="value-label">کیفیت</div>
+        <div class="value-desc">اگر ارزش انجام دارد، ارزش خوب انجام دادن را هم دارد</div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">۰۴</span>
+        <div class="value-label">انسانیت</div>
+        <div class="value-desc">فناوری برای انسان است — نه انسان برای فناوری</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>بیایید با هم کار کنیم</h2>
+    <p>اگر پروژه، ایده یا همکاری مشترکی در ذهن دارید، خوشحال می‌شوم بشنوم.</p>
+    <a href="mailto:your@email.com" class="btn-primary">ارسال پیام</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© ۱۴۰۳ — سایت شخصی</p>
+  <p><a href="index.html" style="color:var(--accent2);text-decoration:none">← بازگشت به خانه</a></p>
+</footer>
+
+<script>
+  const fills = document.querySelectorAll('.skill-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.dataset.width;
+        setTimeout(() => { e.target.style.width = w + '%'; }, 300);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  fills.forEach(f => obs.observe(f));
+</script>
+
+</body>
+</html>

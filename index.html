@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خانه | سایت شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --accent: #c8a96e;
+    --accent2: #7c6ee0;
+    --text: #e8e4dc;
+    --muted: #6b6878;
+    --border: rgba(200,169,110,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+  }
+
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 80px 80px;
+    gap: 60px;
+    position: relative;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(124,110,224,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,169,110,0.06) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #d4b87e;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  .avatar-frame {
+    width: 380px;
+    height: 480px;
+    position: relative;
+  }
+
+  .avatar-box {
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,169,110,0.05) 0%, rgba(124,110,224,0.05) 100%);
+  }
+
+  .avatar-initials {
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(200,169,110,0.12);
+    user-select: none;
+  }
+
+  .avatar-frame::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 60%;
+    height: 60%;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    pointer-events: none;
+  }
+
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: -10px;
+    width: 60%;
+    height: 60%;
+    border-bottom: 1px solid var(--accent2);
+    border-left: 1px solid var(--accent2);
+    pointer-events: none;
+  }
+
+  /* Stats */
+  .stats-row {
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    background: var(--bg);
+    padding: 40px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .stat-item:hover {
+    background: var(--surface);
+  }
+
+  .stat-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Quick nav */
+  .quick-nav {
+    padding: 80px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .quick-card {
+    background: var(--surface);
+    padding: 48px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    display: block;
+  }
+
+  .quick-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,169,110,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .quick-card:hover::before { opacity: 1; }
+
+  .quick-card:hover {
+    background: #16161f;
+    transform: translateY(-2px);
+  }
+
+  .card-num {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 32px;
+    left: 48px;
+    font-size: 1.5rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+  }
+
+  .quick-card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 16px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+    .stat-item { padding: 24px; }
+    .quick-nav { padding: 24px; grid-template-columns: 1fr; }
+    .quick-card { padding: 32px; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">◈ من</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">خانه</a></li>
+    <li><a href="goals.html">اهداف</a></li>
+    <li><a href="dreams.html">آرزوها</a></li>
+    <li><a href="gallery.html">گالری</a></li>
+    <li><a href="skills.html">تخصص</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">سایت شخصی</span>
+    <h1 class="hero-name">
+      سلام،<br>
+      من <span>نام شما</span> هستم
+    </h1>
+    <p class="hero-desc">
+      خوش آمدید به فضای شخصی من — جایی که اهداف، آرزوها، مهارت‌ها و لحظه‌های زندگی‌ام را با شما به اشتراک می‌گذارم.
+    </p>
+    <div class="hero-cta">
+      <a href="skills.html" class="btn-primary">تخصص‌هایم</a>
+      <a href="goals.html" class="btn-ghost">اهدافم را ببین</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-frame">
+      <div class="avatar-box">
+        <span class="avatar-initials">ن.ش</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat-item">
+    <span class="stat-num" data-target="12">0</span>
+    <span class="stat-label">سال تجربه</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="48">0</span>
+    <span class="stat-label">پروژه انجام‌شده</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="7">0</span>
+    <span class="stat-label">تخصص اصلی</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="3">0</span>
+    <span class="stat-label">هدف بزرگ</span>
+  </div>
+</div>
+
+<section class="quick-nav">
+  <a href="goals.html" class="quick-card">
+    <span class="card-num">۰۱ — اهداف</span>
+    <h2 class="card-title">مسیری که می‌روم</h2>
+    <p class="card-desc">اهداف کوتاه‌مدت و بلندمدتم را اینجا ترسیم کرده‌ام — هر قدم به سوی بهتر شدن.</p>
+    <span class="card-arrow">←</span>
+  </a>
+  <a href="dreams.html" class="quick-card">
+    <span class="card-num">۰۲ — آرزوها</span>
+    <h2 class="card-title">جهانی که می‌خواهم</h2>
+    <p class="card-desc">آرزوهایم فراتر از اهداف‌اند — رویاهایی که به آن‌ها ایمان دارم.</p>
+    <span class="card-arrow">←</span>
+  </a>
+  <a href="gallery.html" class="quick-card">
+    <span class="card-num">۰۳ — گالری</span>
+    <h2 class="card-title">لحظه‌هایم</h2>
+    <p class="card-desc">تصاویر و خاطراتی که می‌خواهم با جهان در میان بگذارم.</p>
+    <span class="card-arrow">←</span>
+  </a>
+  <a href="skills.html" class="quick-card">
+    <span class="card-num">۰۴ — تخصص</span>
+    <h2 class="card-title">آنچه بلدم</h2>
+    <p class="card-desc">مهارت‌ها و علاقه‌مندی‌هایی که مرا تعریف می‌کنند.</p>
+    <span class="card-arrow">←</span>
+  </a>
+</section>
+
+<footer>
+  <p>© ۱۴۰۳ — ساخته شده با ♡</p>
+  <p>سایت شخصی نام شما</p>
+</footer>
+
+<script>
+  // Counter animation
+  const counters = document.querySelectorAll('[data-target]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = +entry.target.dataset.target;
+        let count = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          count += step;
+          if (count >= target) { count = target; clearInterval(timer); }
+          entry.target.textContent = Math.floor(count);
+        }, 30);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => observer.observe(c));
+</script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آرزوها | سایت شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07070d;
+    --surface: #0e0e18;
+    --accent: #c8a96e;
+    --accent2: #8b72e8;
+    --accent3: #e87299;
+    --text: #e8e4dc;
+    --muted: #6b6878;
+    --border: rgba(139,114,232,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,114,232,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 100% 100%, rgba(232,114,153,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Stars bg */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7,7,13,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo { font-size: 1.1rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.05em; transition: color 0.3s; position: relative; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent2); }
+  .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; right: 0; left: 0; height: 1px; background: var(--accent2); }
+
+  /* Header */
+  .page-header {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 160px 48px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s both;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.2s both;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.3s both;
+  }
+
+  /* Dreams grid */
+  .dreams-container {
+    padding: 0 80px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dreams-intro {
+    text-align: center;
+    padding: 40px 0 60px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+  }
+
+  /* Featured dream */
+  .dream-featured {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 80px;
+    margin-bottom: 3px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.4s;
+    animation: fadeUp 0.6s 0.4s both;
+  }
+
+  .dream-featured:hover { border-color: rgba(139,114,232,0.4); }
+
+  .dream-featured::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,114,232,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .dream-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 24px;
+    filter: saturate(0.7);
+    transition: filter 0.3s, transform 0.3s;
+  }
+
+  .dream-featured:hover .dream-emoji {
+    filter: saturate(1.2);
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .dream-featured h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    max-width: 600px;
+    line-height: 1.2;
+  }
+
+  .dream-featured p {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  .dream-tag {
+    position: absolute;
+    top: 40px;
+    left: 80px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    text-transform: uppercase;
+  }
+
+  /* Dream cards grid */
+  .dream-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    background: var(--border);
+    margin-bottom: 3px;
+  }
+
+  .dream-card {
+    background: var(--surface);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .dream-card:hover { background: #12121e; }
+
+  .dream-card .dream-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+
+  .dream-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .dream-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .dream-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .dream-card:hover::after { opacity: 1; }
+
+  /* Quote section */
+  .dream-quote {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dream-quote::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    right: 60px;
+    font-size: 20rem;
+    font-weight: 900;
+    color: rgba(139,114,232,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .dream-quote blockquote {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .dream-quote cite {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* Wish list */
+  .wish-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 60px 80px;
+    margin-top: 3px;
+  }
+
+  .wish-list h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+  }
+
+  .wish-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+
+  .wish-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .wish-item:hover .wish-num { color: var(--accent2); }
+
+  .wish-num {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 3px;
+    flex-shrink: 0;
+    transition: color 0.3s;
+  }
+
+  .wish-text {
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  footer {
+    padding: 40px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 16px; }
+    .page-header { padding: 120px 24px 60px; }
+    .dreams-container { padding: 0 24px 80px; }
+    .dream-featured { padding: 40px 24px; }
+    .dream-tag { top: 24px; left: 24px; }
+    .dream-grid { grid-template-columns: 1fr; }
+    .dream-quote { padding: 60px 24px; }
+    .dream-quote blockquote { font-size: 1.2rem; }
+    .wish-list { padding: 40px 24px; }
+    .wish-items { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas class="stars" id="stars"></canvas>
+
+<nav>
+  <a href="index.html" class="logo">◈ من</a>
+  <ul class="nav-links">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="goals.html">اهداف</a></li>
+    <li><a href="dreams.html" class="active">آرزوها</a></li>
+    <li><a href="gallery.html">گالری</a></li>
+    <li><a href="skills.html">تخصص</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="page-tag">✦ آرزوهای من</span>
+  <h1>رویاهایی که<br>روشنم می‌کنند</h1>
+  <p class="header-sub">آرزوها از اهداف بزرگ‌ترند — آن‌ها جهان‌هایی هستند که دوست دارم در آن‌ها زندگی کنم.</p>
+</div>
+
+<div class="dreams-container">
+
+  <div class="dream-featured">
+    <span class="dream-tag">آرزوی اول</span>
+    <span class="dream-emoji">🌍</span>
+    <h2>تأثیرگذاری مثبت بر زندگی هزاران نفر</h2>
+    <p>بزرگ‌ترین آرزویم این است که روزی بتوانم با کارم، با ایده‌هایم، با وجودم — زندگی مردم را بهتر کنم. نه صدها نفر، بلکه هزاران. این چراغی است که همیشه روشن نگهم می‌دارد.</p>
+  </div>
+
+  <div class="dream-grid">
+    <div class="dream-card">
+      <span class="dream-emoji">✈️</span>
+      <h3>سفر به ۵۰ کشور جهان</h3>
+      <p>می‌خواهم با چشمانم تفاوت‌های فرهنگ بشری را ببینم — از معابد توکیو تا بازارهای مراکش.</p>
+    </div>
+    <div class="dream-card">
+      <span class="dream-emoji">📖</span>
+      <h3>نوشتن یک کتاب</h3>
+      <p>کتابی که سال‌ها بعد از من بماند. ایده‌ای که ارزش ماندگار شدن داشته باشد.</p>
+    </div>
+    <div class="dream-card">
+      <span class="dream-emoji">🏡</span>
+      <h3>خانه‌ای در دل طبیعت</h3>
+      <p>مکانی آرام برای فکر کردن، خلق کردن و دور بودن از هیاهوی شهر.</p>
+    </div>
+    <div class="dream-card">
+      <span class="dream-emoji">🎓</span>
+      <h3>آموزش به نسل بعدی</h3>
+      <p>انتقال دانش و تجربه به جوانان — نه فقط اطلاعات، بلکه نگرش و طرز فکر.</p>
+    </div>
+    <div class="dream-card">
+      <span class="dream-emoji">🤝</span>
+      <h3>ساختن جامعه‌ای متحد</h3>
+      <p>یک شبکه از انسان‌های خلاق، مثبت و باانگیزه که با هم رشد کنند.</p>
+    </div>
+    <div class="dream-card">
+      <span class="dream-emoji">🌱</span>
+      <h3>زندگی پایدار و سالم</h3>
+      <p>آرزو دارم سبک زندگی‌ام به طبیعت و سیاره‌ای که در آن زندگی می‌کنم آسیب نزند.</p>
+    </div>
+  </div>
+
+  <div class="dream-quote">
+    <blockquote>«آرزو کردن اولین قدم خلق چیزی است که هنوز وجود ندارد.»</blockquote>
+    <cite>— باور من</cite>
+  </div>
+
+  <div class="wish-list">
+    <h2>فهرست آرزوهای کوچک ✦</h2>
+    <div class="wish-items">
+      <div class="wish-item">
+        <span class="wish-num">۰۱</span>
+        <span class="wish-text">دیدن شفق قطبی با چشمانم</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۲</span>
+        <span class="wish-text">یاد گرفتن نواختن یک ساز موسیقی</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۳</span>
+        <span class="wish-text">پختن یک وعده غذایی کامل برای خانواده</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۴</span>
+        <span class="wish-text">یاد گرفتن یک زبان جدید از صفر</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۵</span>
+        <span class="wish-text">تماشای طلوع آفتاب از بالای کوه</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۶</span>
+        <span class="wish-text">مشارکت در یک پروژه خیریه بزرگ</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۷</span>
+        <span class="wish-text">دیدن یک مسابقه ورزشی جهانی در استادیوم</span>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">۰۸</span>
+        <span class="wish-text">ساختن چیزی با دستانم که بماند</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© ۱۴۰۳ — سایت شخصی</p>
+  <p><a href="gallery.html" style="color:var(--accent2);text-decoration:none">صفحه بعد: گالری ←</a></p>
+</footer>
+
+<script>
+  // Draw stars
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const stars = Array.from({length: 120}, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.2 + 0.3,
+    a: Math.random(),
+    speed: Math.random() * 0.005 + 0.002,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const t = Date.now() * 0.001;
+    stars.forEach(s => {
+      const alpha = 0.2 + 0.5 * Math.abs(Math.sin(t * s.speed * 10 + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,169,110,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اهداف | سایت شخصی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --accent: #c8a96e;
+    --accent2: #7c6ee0;
+    --text: #e8e4dc;
+    --muted: #6b6878;
+    --border: rgba(200,169,110,0.15);
+    --green: #4ecb71;
+    --yellow: #e8c84a;
+    --red: #e8644a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo { font-size: 1.1rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.05em; transition: color 0.3s; position: relative; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; right: 0; left: 0; height: 1px; background: var(--accent); }
+
+  /* Page header */
+  .page-header {
+    padding: 160px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::after {
+    content: 'GOALS';
+    position: absolute;
+    top: 100px;
+    left: -20px;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(200,169,110,0.03);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .page-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.1s both;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    animation: fadeUp 0.6s 0.2s both;
+  }
+
+  h1 em { color: var(--accent); font-style: normal; }
+
+  .header-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 16px;
+    max-width: 500px;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.3s both;
+  }
+
+  /* Goals layout */
+  .goals-container {
+    padding: 0 80px 80px;
+  }
+
+  /* Timeline goals */
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .goals-section {
+    margin-bottom: 80px;
+  }
+
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .goal-card {
+    background: var(--surface);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    animation: fadeUp 0.6s both;
+  }
+
+  .goal-card:hover { background: #14141c; }
+
+  .goal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 0;
+    transition: height 0.4s;
+  }
+
+  .goal-card:hover::before { height: 100%; }
+  .goal-card.done::before { background: var(--green); }
+  .goal-card.progress::before { background: var(--yellow); }
+  .goal-card.planned::before { background: var(--red); }
+
+  .goal-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .goal-status.done { background: rgba(78,203,113,0.1); color: var(--green); }
+  .goal-status.progress { background: rgba(232,200,74,0.1); color: var(--yellow); }
+  .goal-status.planned { background: rgba(232,100,74,0.1); color: var(--red); }
+
+  .goal-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .goal-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .goal-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .goal-progress {
+    margin-top: auto;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .goal-card.done .progress-fill { background: var(--green); }
+  .goal-card.progress .progress-fill { background: var(--yellow); }
+  .goal-card.planned .progress-fill { background: var(--red); }
+
+  /* Big goal */
+  .big-goal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+
+  .big-goal::after {
+    content: attr(data-num);
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(200,169,110,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .big-goal-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .big-goal h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .big-goal p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .big-goal-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .meta-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-key {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .meta-val {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  footer {
+    padding: 40px 80px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 16px; }
+    .page-header { padding: 120px 24px 60px; }
+    .goals-container { padding: 0 24px 60px; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .big-goal { padding: 40px 24px; }
+    .big-goal-inner { grid-template-columns: 1fr; gap: 32px; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">◈ من</a>
+  <ul class="nav-links">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="goals.html" class="active">اهداف</a></li>
+    <li><a href="dreams.html">آرزوها</a></li>
+    <li><a href="gallery.html">گالری</a></li>
+    <li><a href="skills.html">تخصص</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="page-tag">مسیر من</span>
+  <h1>اهدافی که<br>دنبال می‌کنم <em>.</em></h1>
+  <p class="header-sub">هر هدف یک گام به سوی نسخه بهتری از خودم است. اینجا آنچه می‌خواهم به آن برسم را می‌بینید.</p>
+</div>
+
+<div class="goals-container">
+
+  <!-- Big goals -->
+  <div class="goals-section">
+    <div class="section-label">اهداف بزرگ</div>
+
+    <div class="big-goal" data-num="۱" style="animation-delay:0.1s">
+      <div class="big-goal-inner">
+        <div>
+          <span class="goal-status progress" style="margin-bottom:20px;display:inline-flex">در حال اجرا</span>
+          <h2>تبدیل شدن به متخصص بین‌المللی در حوزه کاری‌ام</h2>
+          <p>می‌خواهم در سطح جهانی شناخته شوم، در کنفرانس‌های بین‌المللی سخنرانی کنم و دانشم را با مخاطبان وسیع‌تری در میان بگذارم.</p>
+        </div>
+        <div class="big-goal-meta">
+          <div class="meta-item">
+            <span class="meta-key">ددلاین</span>
+            <span class="meta-val">۱۴۰۶</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">پیشرفت</span>
+            <span class="meta-val">۶۵٪</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">اولویت</span>
+            <span class="meta-val">بسیار بالا</span>
+          </div>
+          <div class="progress-bar" style="margin-top:8px">
+            <div class="progress-fill" data-width="65"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-goal" data-num="۲" style="animation-delay:0.2s">
+      <div class="big-goal-inner">
+        <div>
+          <span class="goal-status planned" style="margin-bottom:20px;display:inline-flex">برنامه‌ریزی‌شده</span>
+          <h2>تأسیس استارتاپ یا کسب‌وکار شخصی</h2>
+          <p>رویایم داشتن یک تیم کوچک و خلاق است که با هم ارزش واقعی بسازیم — محصولی که مشکل واقعی مردم را حل کند.</p>
+        </div>
+        <div class="big-goal-meta">
+          <div class="meta-item">
+            <span class="meta-key">ددلاین</span>
+            <span class="meta-val">۱۴۰۷</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">پیشرفت</span>
+            <span class="meta-val">۲۰٪</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">اولویت</span>
+            <span class="meta-val">بالا</span>
+          </div>
+          <div class="progress-bar" style="margin-top:8px">
+            <div class="progress-fill" data-width="20"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short term goals -->
+  <div class="goals-section">
+    <div class="section-label">اهداف امسال</div>
+    <div class="goals-grid">
+      <div class="goal-card done" style="animation-delay:0.1s">
+        <span class="goal-status done">تکمیل‌شده</span>
+        <h3 class="goal-title">یادگیری یک مهارت جدید فنی</h3>
+        <p class="goal-desc">یادگیری عمیق یک تکنولوژی نوین که به رشد حرفه‌ای‌ام کمک کند.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۱۰۰٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+        </div>
+      </div>
+      <div class="goal-card progress" style="animation-delay:0.2s">
+        <span class="goal-status progress">در حال اجرا</span>
+        <h3 class="goal-title">بهبود سطح زبان انگلیسی</h3>
+        <p class="goal-desc">رسیدن به سطح C1 در مکالمه و نوشتار حرفه‌ای به انگلیسی.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۷۰٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="70"></div></div>
+        </div>
+      </div>
+      <div class="goal-card progress" style="animation-delay:0.3s">
+        <span class="goal-status progress">در حال اجرا</span>
+        <h3 class="goal-title">ورزش منظم روزانه</h3>
+        <p class="goal-desc">سی دقیقه ورزش هر روز برای سلامت جسم و ذهن.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۸۵٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+        </div>
+      </div>
+      <div class="goal-card done" style="animation-delay:0.4s">
+        <span class="goal-status done">تکمیل‌شده</span>
+        <h3 class="goal-title">خواندن ۱۲ کتاب</h3>
+        <p class="goal-desc">ماهی یک کتاب در حوزه‌های مختلف از فناوری تا فلسفه و روانشناسی.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۱۰۰٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+        </div>
+      </div>
+      <div class="goal-card planned" style="animation-delay:0.5s">
+        <span class="goal-status planned">برنامه‌ریزی‌شده</span>
+        <h3 class="goal-title">سفر به یک کشور جدید</h3>
+        <p class="goal-desc">تجربه فرهنگ‌های مختلف و گسترش دیدگاه از طریق سفر.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۱۰٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="10"></div></div>
+        </div>
+      </div>
+      <div class="goal-card planned" style="animation-delay:0.6s">
+        <span class="goal-status planned">برنامه‌ریزی‌شده</span>
+        <h3 class="goal-title">راه‌اندازی پروژه آنلاین</h3>
+        <p class="goal-desc">ساخت و انتشار یک محصول دیجیتال که برای دیگران ارزش‌آفرینی کند.</p>
+        <div class="goal-progress">
+          <div class="progress-label"><span>پیشرفت</span><span>۳۰٪</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="30"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© ۱۴۰۳ — سایت شخصی</p>
+  <p><a href="dreams.html" style="color:var(--accent);text-decoration:none">صفحه بعد: آرزوها ←</a></p>
+</footer>
+
+<script>
+  const fills = document.querySelectorAll('.progress-fill');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.dataset.width;
+        setTimeout(() => { e.target.style.width = w + '%'; }, 200);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => obs.observe(f));
+</script>
+
+</body>
+</html>
